@@ -63,15 +63,17 @@ def solve() -> None:
             heap = [(0, s)]
             push = heappush
             pop = heappop
+            discard = owed.discard
+            graph = adj
             while heap:
                 d, u = pop(heap)
                 if stamp[u] != run_id or d != dist[u]:
                     continue
                 if u in owed:
-                    owed.discard(u)
+                    discard(u)
                     if not owed:
                         break
-                for v, w in adj[u]:
+                for v, w in graph[u]:
                     nd = d + w
                     if stamp[v] != run_id or nd < dist[v]:
                         stamp[v] = run_id
